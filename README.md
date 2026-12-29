@@ -22,3 +22,14 @@ Macのボイスメモから、録音と文字起こしをタイトルごとに�
 ## ビルド
 
 macOS 26 SDKを含むXcodeまたは対応する開発ツールで `bash build.sh` を実行します。出力は `build/VoiceMemoExport.app` です。ローカル署名のみで、Appleの公証はありません。ビルドにフルディスクアクセスは不要です。
+
+## リリース
+
+[GitHub Releases](https://github.com/kouheisatou/VoiceMemoExport/releases/latest) からZIPをダウンロードし、展開して使います。配布版もローカル署名のみで、Appleの公証はありません。
+
+公開するコミットに `v数字.数字.数字` 形式のタグを付けてpushすると、GitHub Actionsがタグのバージョンをアプリに設定し、ビルドしたアプリのZIPと自動生成したリリースノートをGitHub Releasesに公開します。通常のブランチへのpushでは公開されません。
+
+```sh
+git tag v1.1.0
+git push origin v1.1.0
+```

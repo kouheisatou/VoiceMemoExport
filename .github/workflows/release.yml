@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build and package the app
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          plutil -replace CFBundleShortVersionString -string "$version" Info.plist
+          plutil -replace CFBundleVersion -string "$version" Info.plist
+          bash build.sh
+          ditto -c -k --keepParent build/VoiceMemoExport.app "VoiceMemoExport-$GITHUB_REF_NAME-arm64.zip"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --verify-tag --generate-notes --title "VoiceMemoExport $GITHUB_REF_NAME" \
+            "VoiceMemoExport-$GITHUB_REF_NAME-arm64.zip"
